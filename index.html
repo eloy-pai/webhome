@@ -3,19 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="국내외 신문·방송·경제지 링크를 한곳에 모은 개인용 뉴스 가판대">
+<meta name="theme-color" content="#14161a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E📰%3C/text%3E%3C/svg%3E">
 <title>신문가게 — 오늘의 신문 가판대</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&family=Nanum+Gothic:wght@400;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700;900&family=Nanum+Gothic:wght@400;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --paper: #f3ede0;
-    --paper-2: #eae2d0;
-    --ink: #1c1a17;
-    --ink-soft: #4a453d;
-    --masthead-red: #a5271f;
-    --stamp-blue: #2a4258;
-    --gold: #b8892b;
-    --rule: #c9bfa8;
+    color-scheme: dark;
+    --paper: #14161a;
+    --paper-2: #1d2026;
+    --ink: #ece6d8;
+    --ink-soft: #a9a496;
+    --masthead-red: #ef6a5e;
+    --stamp-blue: #7ea3c4;
+    --gold: #d4a64a;
+    --rule: #343840;
   }
 
   *{ box-sizing:border-box; }
@@ -30,8 +35,8 @@
 
   body{
     background-image:
-      radial-gradient(circle at 20% 10%, rgba(0,0,0,0.02), transparent 40%),
-      radial-gradient(circle at 80% 80%, rgba(0,0,0,0.02), transparent 40%);
+      radial-gradient(circle at 20% 10%, rgba(255,255,255,0.025), transparent 40%),
+      radial-gradient(circle at 80% 80%, rgba(255,255,255,0.025), transparent 40%);
   }
 
   a{ color:inherit; text-decoration:none; }
@@ -217,6 +222,18 @@
     padding-left: 0;
   }
 
+  .sr-only{
+    position:absolute;
+    width:1px;
+    height:1px;
+    padding:0;
+    margin:-1px;
+    overflow:hidden;
+    clip:rect(0,0,0,0);
+    white-space:nowrap;
+    border:0;
+  }
+
   .section-head{
     display:flex;
     align-items:baseline;
@@ -225,14 +242,6 @@
     border-bottom: 3px solid var(--ink);
     padding-bottom: 8px;
     margin-bottom: 18px;
-  }
-
-  .section-head .num{
-    font-family:'IBM Plex Mono', monospace;
-    font-size: 12px;
-    color: var(--paper);
-    background: var(--stamp-blue);
-    padding: 2px 8px;
   }
 
   .section-head h2{
@@ -325,11 +334,12 @@
 <body>
 <div class="wrap">
 
+  <header>
   <div class="masthead-top">
     <div class="world-clocks">
-      <span class="clock" id="clock-kr"><span class="city">서울</span><span class="value">—</span></span>
       <span class="clock" id="clock-uk"><span class="city">런던</span><span class="value">—</span></span>
-      <span class="clock" id="clock-us"><span class="city">워싱턴 D.C.</span><span class="value">—</span></span>
+      <span class="clock" id="clock-us"><span class="city">워싱턴D.C.</span><span class="value">—</span></span>
+      <span class="clock" id="clock-hk"><span class="city">홍콩</span><span class="value">—</span></span>
     </div>
     <span class="edition-tag">가판대 정가 · 무료 열람</span>
   </div>
@@ -339,7 +349,7 @@
     <h1>신 문 가 게</h1>
     <div class="sub">— 오늘도 좋은 소식만 골라 놓았습니다 —</div>
     <form class="search-bar" action="https://www.google.com/search" method="GET" target="_blank">
-      <input type="text" name="q" placeholder="구글에서 검색어를 입력하세요" autocomplete="off">
+      <input type="text" name="q" aria-label="구글 검색어" placeholder="구글에서 검색어를 입력하세요" autocomplete="off">
       <button type="submit">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
         검색
@@ -349,10 +359,11 @@
 
   <div class="masthead-bottom">
     <span>제 1 호 · 링크 모음판</span>
-    <a href="market.html">시장자료</a>
-    <a href="keyword.html">분야별 검색어</a>
     <span>NEWSSTAND EDITION</span>
   </div>
+  </header>
+
+  <main>
 
   <div class="notice">
     이 페이지는 여러 언론사·매체의 링크를 한곳에 모아둔 개인용 뉴스 가판대입니다.
@@ -363,286 +374,277 @@
 
 
     <!-- 종합일간지JP -->
-    <div class="section">
+    <section class="section" aria-labelledby="sec-1">
       <div class="section-head">
-        <span class="num">01</span>
-        <h2>종합 일간지JP</h2>
+        <h2 id="sec-1">종합 일간지 JP</h2>
         <span class="desc">GENERAL DAILIES JP</span>
       </div>
       <div class="list">
-        <div class="entry"><a href="https://www.yomiuri.co.jp" target="_blank" rel="noopener"><div class="headline">読売新聞</div><div class="blurb">보수</div></a></div>
-        <div class="entry"><a href="https://www.sankei.com" target="_blank" rel="noopener"><div class="headline">産経新聞</div><div class="blurb">보수</div></a></div>
-        <div class="entry"><a href="https://mainichi.jp" target="_blank" rel="noopener"><div class="headline">毎日新聞</div><div class="blurb">리버럴/구독</div></a></div>
-        <div class="entry"><a href="https://www.asahi.com" target="_blank" rel="noopener"><div class="headline">朝日新聞</div><div class="blurb">리버럴</div></a></div>
-        <div class="entry"><a href="https://www.nikkei.com" target="_blank" rel="noopener"><div class="headline">日本経済新</div><div class="blurb">경제/보수/구독</div></a></div>
-        <div class="entry"><a href="https://toyokeizai.net" target="_blank" rel="noopener"><div class="headline">東洋経済新報</div><div class="blurb">경제/리버럴</div></a></div>
+        <div class="entry"><a href="https://www.yomiuri.co.jp" target="_blank" rel="noopener"><div class="headline">読売新聞</div><div class="blurb">종합</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.sankei.com" target="_blank" rel="noopener"><div class="headline">産経新聞</div><div class="blurb">종합</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://mainichi.jp" target="_blank" rel="noopener"><div class="headline">毎日新聞</div><div class="blurb">종합</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.asahi.com" target="_blank" rel="noopener"><div class="headline">朝日新聞</div><div class="blurb">종합</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
       </div>
-    </div>
+    </section>
 
     <!-- 지역일간지JP -->
-    <div class="section">
+    <section class="section" aria-labelledby="sec-2">
       <div class="section-head">
-        <span class="num">02</span>
-        <h2>지역 일간지JP</h2>
+        <h2 id="sec-2">지역 일간지 JP</h2>
         <span class="desc">LOCAL DAILIES JP</span>
       </div>
       <div class="list">
-        <div class="entry"><a href="https://www.hokkaido-np.co.jp" target="_blank" rel="noopener"><div class="headline">北海道新聞</div><div class="blurb">지역신문</div></a></div>
-        <div class="entry"><a href="https://www.chunichi.co.jp" target="_blank" rel="noopener"><div class="headline">中日新聞</div><div class="blurb">지역신문</div></a></div>
-        <div class="entry"><a href="https://www.chugoku-np.co.jp" target="_blank" rel="noopener"><div class="headline">中国新聞</div><div class="blurb">지역신문</div></a></div>
-        <div class="entry"><a href="https://www.nishinippon.co.jp" target="_blank" rel="noopener"><div class="headline">西日本新聞</div><div class="blurb">지역신문</div></a></div>
+        <div class="entry"><a href="https://www.hokkaido-np.co.jp" target="_blank" rel="noopener"><div class="headline">北海道新聞</div><div class="blurb">홋카이도</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.chunichi.co.jp" target="_blank" rel="noopener"><div class="headline">中日新聞</div><div class="blurb">도카이지역/아이치,기후,미에</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.tokyo-np.co.jp" target="_blank" rel="noopener"><div class="headline">東京新聞</div><div class="blurb">관동지역/가나가와,사이타마,지바</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.chugoku-np.co.jp" target="_blank" rel="noopener"><div class="headline">中国新聞</div><div class="blurb">주고쿠지역/히로시마,오카야마,야마구치,시마네,돗토리</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.nishinippon.co.jp" target="_blank" rel="noopener"><div class="headline">西日本新聞</div><div class="blurb">규슈지역/후쿠오카,사가,나가사키,구마모토,오이타</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
       </div>
-    </div>
+    </section>
+
+    <!-- 종합경제지JP -->
+    <section class="section" aria-labelledby="sec-3">
+      <div class="section-head">
+        <h2 id="sec-3">종합 경제지 JP</h2>
+        <span class="desc">GENERAL Economy JP</span>
+      </div>
+      <div class="list">
+        <div class="entry"><a href="https://www.nikkei.com" target="_blank" rel="noopener"><div class="headline">日本経済新聞</div><div class="blurb">경제</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://toyokeizai.net" target="_blank" rel="noopener"><div class="headline">東洋経済新報</div><div class="blurb">경제</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+      </div>
+    </section>
 
     <!-- 종합일간지KR -->
-    <div class="section">
+    <section class="section" aria-labelledby="sec-4">
       <div class="section-head">
-        <span class="num">03</span>
-        <h2>종합 일간지KR</h2>
+        <h2 id="sec-4">종합 일간지 KR</h2>
         <span class="desc">GENERAL DAILIES KR</span>
       </div>
       <div class="list">
-        <div class="entry"><a href="https://www.tf.co.kr" target="_blank" rel="noopener"><div class="headline">더팩트</div><div class="blurb">종합</div></a></div>
+        <div class="entry"><a href="https://newspaper.kr" target="_blank" rel="noopener"><div class="headline">신문가게</div><div class="blurb">국내외신문모음</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.tf.co.kr" target="_blank" rel="noopener"><div class="headline">더팩트</div><div class="blurb">종합</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
       </div>
-    </div>
+    </section>
 
 
     <!-- 종합경제지KR -->
-    <div class="section">
+    <section class="section" aria-labelledby="sec-5">
       <div class="section-head">
-        <span class="num">04</span>
-        <h2>종합 경제지KR</h2>
+        <h2 id="sec-5">종합 경제지 KR</h2>
         <span class="desc">GENERAL Economy KR</span>
       </div>
       <div class="list">
-        <div class="entry"><a href="https://www.topdaily.kr" target="_blank" rel="noopener"><div class="headline">톱데일리</div><div class="blurb">경제</div></a></div>
-        <div class="entry"><a href="https://www.kmnanews.com" target="_blank" rel="noopener"><div class="headline">M&A경제신문</div><div class="blurb">경제</div></a></div>
-        <div class="entry"><a href="https://www.bloter.net" target="_blank" rel="noopener"><div class="headline">블로터</div><div class="blurb">경제</div></a></div>
-        <div class="entry"><a href="https://www.smarttoday.co.kr" target="_blank" rel="noopener"><div class="headline">스마트투데이</div><div class="blurb">경제</div></a></div>
-        <div class="entry"><a href="https://theguru.co.kr" target="_blank" rel="noopener"><div class="headline">더구루</div><div class="blurb">경제</div></a></div>
+        <div class="entry"><a href="https://www.topdaily.kr" target="_blank" rel="noopener"><div class="headline">톱데일리</div><div class="blurb">경제</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.kmnanews.com" target="_blank" rel="noopener"><div class="headline">M&A경제신문</div><div class="blurb">경제</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.bloter.net" target="_blank" rel="noopener"><div class="headline">블로터</div><div class="blurb">경제</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.smarttoday.co.kr" target="_blank" rel="noopener"><div class="headline">스마트투데이</div><div class="blurb">경제</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://theguru.co.kr" target="_blank" rel="noopener"><div class="headline">더구루</div><div class="blurb">경제</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
       </div>
-    </div>
+    </section>
 
 
     <!-- 종합일간지CH -->
-    <div class="section">
+    <section class="section" aria-labelledby="sec-6">
       <div class="section-head">
-        <span class="num">05</span>
-        <h2>종합 일간지CH</h2>
+        <h2 id="sec-6">종합 일간지 CH</h2>
         <span class="desc">GENERAL DAILIES CH</span>
       </div>
       <div class="list">
-        <div class="entry"><a href="https://www.scmp.com" target="_blank" rel="noopener"><div class="headline">SCMP</div><div class="blurb">중국 알리바바</div></a></div>
-        <div class="entry"><a href="https://www.straitstimes.com" target="_blank" rel="noopener"><div class="headline">StraitsTimes</div><div class="blurb">싱가포르 정부</div></a></div>
+        <div class="entry"><a href="https://www.scmp.com" target="_blank" rel="noopener"><div class="headline">SCMP</div><div class="blurb">홍콩/알리바바</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.straitstimes.com" target="_blank" rel="noopener"><div class="headline">StraitsTimes</div><div class="blurb">싱가포르</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
       </div>
-    </div>
+    </section>
 
     <!-- 종합일간지ME -->
-    <div class="section">
+    <section class="section" aria-labelledby="sec-7">
       <div class="section-head">
-        <span class="num">06</span>
-        <h2>종합 일간지ME</h2>
+        <h2 id="sec-7">종합 일간지 ME</h2>
         <span class="desc">GENERAL DAILIES ME</span>
       </div>
       <div class="list">
-        <div class="entry"><a href="https://www.arabnews.com" target="_blank" rel="noopener"><div class="headline">Arab News</div><div class="blurb">사우디아라비아</div></a></div>
-        <div class="entry"><a href="https://www.jpost.com" target="_blank" rel="noopener"><div class="headline">Jerusalem Post</div><div class="blurb">이스라엘</div></a></div>
+        <div class="entry"><a href="https://www.arabnews.com" target="_blank" rel="noopener"><div class="headline">Arab News</div><div class="blurb">사우디아라비아</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.jpost.com" target="_blank" rel="noopener"><div class="headline">Jerusalem Post</div><div class="blurb">이스라엘</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
       </div>
-    </div>
+    </section>
 
     <!-- 종합일간지EU -->
-    <div class="section">
+    <section class="section" aria-labelledby="sec-8">
       <div class="section-head">
-        <span class="num">07</span>
-        <h2>종합 일간지EU</h2>
+        <h2 id="sec-8">종합 일간지 EU</h2>
         <span class="desc">GENERAL DAILIES EU</span>
       </div>
       <div class="list">
-        <div class="entry"><a href="https://www.welt.de" target="_blank" rel="noopener"><div class="headline">Die Welt</div><div class="blurb">독일 보수</div></a></div>
-        <div class="entry"><a href="https://www.sueddeutsche.de" target="_blank" rel="noopener"><div class="headline">Süddeutsche Zeitung</div><div class="blurb">독일 리버럴</div></a></div>
-        <div class="entry"><a href="https://www.lefigaro.fr" target="_blank" rel="noopener"><div class="headline">Le Figaro</div><div class="blurb">프랑스 보수</div></a></div>
-        <div class="entry"><a href="https://www.lemonde.fr" target="_blank" rel="noopener"><div class="headline">Le Monde</div><div class="blurb">프랑스 리버럴</div></a></div>
-        <div class="entry"><a href="https://www.ilgiornale.it" target="_blank" rel="noopener"><div class="headline">Il Giornale</div><div class="blurb">이탈리아 보수</div></a></div>
-        <div class="entry"><a href="https://www.repubblica.it" target="_blank" rel="noopener"><div class="headline">la Repubblica</div><div class="blurb">이탈리아 리버럴</div></a></div>
-        <div class="entry"><a href="https://www.elmundo.es" target="_blank" rel="noopener"><div class="headline">El Mundo</div><div class="blurb">스페인 보수</div></a></div>
-        <div class="entry"><a href="https://elpais.com" target="_blank" rel="noopener"><div class="headline">El País</div><div class="blurb">스페인 리버럴</div></a></div>
+        <div class="entry"><a href="https://www.welt.de" target="_blank" rel="noopener"><div class="headline">Die Welt</div><div class="blurb">독일</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.sueddeutsche.de" target="_blank" rel="noopener"><div class="headline">Süddeutsche Zeitung</div><div class="blurb">독일</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.lefigaro.fr" target="_blank" rel="noopener"><div class="headline">Le Figaro</div><div class="blurb">프랑스</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.lemonde.fr" target="_blank" rel="noopener"><div class="headline">Le Monde</div><div class="blurb">프랑스</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.ilgiornale.it" target="_blank" rel="noopener"><div class="headline">Il Giornale</div><div class="blurb">이탈리아</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.repubblica.it" target="_blank" rel="noopener"><div class="headline">la Repubblica</div><div class="blurb">이탈리아</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.elmundo.es" target="_blank" rel="noopener"><div class="headline">El Mundo</div><div class="blurb">스페인</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://elpais.com" target="_blank" rel="noopener"><div class="headline">El País</div><div class="blurb">스페인</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
       </div>
-    </div>
+    </section>
 
     <!-- 종합일간지UK -->
-    <div class="section">
+    <section class="section" aria-labelledby="sec-9">
       <div class="section-head">
-        <span class="num">08</span>
-        <h2>종합 일간지UK</h2>
+        <h2 id="sec-9">종합 일간지 UK</h2>
         <span class="desc">GENERAL DAILIES UK</span>
       </div>
       <div class="list">
-        <div class="entry"><a href="https://www.bbc.com" target="_blank" rel="noopener"><div class="headline">BBC</div><div class="blurb">영국 리버럴/TV NEWS</div></a></div>
-        <div class="entry"><a href="https://news.sky.com" target="_blank" rel="noopener"><div class="headline">Sky News</div><div class="blurb">영국 보수/TV NEWS</div></a></div>
-        <div class="entry"><a href="https://www.telegraph.co.uk" target="_blank" rel="noopener"><div class="headline">The Telegraph</div><div class="blurb">영국 보수</div></a></div>
-        <div class="entry"><a href="https://www.thetimes.com" target="_blank" rel="noopener"><div class="headline">The Times</div><div class="blurb">영국 보수</div></a></div>
-        <div class="entry"><a href="https://www.ft.com" target="_blank" rel="noopener"><div class="headline">FinancialTimes</div><div class="blurb">영국 경제</div></a></div>
-        <div class="entry"><a href="https://www.economist.com" target="_blank" rel="noopener"><div class="headline">The Economist</div><div class="blurb">영국 경제</div></a></div>
+        <div class="entry"><a href="https://www.bbc.com" target="_blank" rel="noopener"><div class="headline">BBC</div><div class="blurb">영국/TV NEWS</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://news.sky.com" target="_blank" rel="noopener"><div class="headline">Sky News</div><div class="blurb">영국/TV NEWS</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.telegraph.co.uk" target="_blank" rel="noopener"><div class="headline">The Telegraph</div><div class="blurb">영국</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.thetimes.com" target="_blank" rel="noopener"><div class="headline">The Times</div><div class="blurb">영국</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.ft.com" target="_blank" rel="noopener"><div class="headline">FinancialTimes</div><div class="blurb">영국/경제</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.economist.com" target="_blank" rel="noopener"><div class="headline">The Economist</div><div class="blurb">영국/경제</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
       </div>
-    </div>
+    </section>
 
-    <!-- 종합일간지NorthAmerica -->
-    <div class="section">
+    <!-- 종합일간지America -->
+    <section class="section" aria-labelledby="sec-10">
       <div class="section-head">
-        <span class="num">09</span>
-        <h2>종합 일간지NorthAmerica</h2>
-        <span class="desc">GENERAL DAILIES NorthAmerica</span>
+        <h2 id="sec-10">종합 일간지 America</h2>
+        <span class="desc">GENERAL DAILIES America</span>
       </div>
       <div class="list">
-        <div class="entry"><a href="https://www.nytimes.com" target="_blank" rel="noopener"><div class="headline">NY Times</div><div class="blurb">리버럴/구독</div></a></div>
-        <div class="entry"><a href="https://www.washingtonpost.com" target="_blank" rel="noopener"><div class="headline">WashingtonPost</div><div class="blurb">리버럴</div></a></div>
-        <div class="entry"><a href="https://www.latimes.com" target="_blank" rel="noopener"><div class="headline">Los Angeles Times</div><div class="blurb">리버럴</div></a></div>
-        <div class="entry"><a href="https://www.nationalreview.com" target="_blank" rel="noopener"><div class="headline">National Review</div><div class="blurb">보수</div></a></div>
+        <div class="entry"><a href="https://www.nytimes.com" target="_blank" rel="noopener"><div class="headline">NY Times</div><div class="blurb">종합</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.washingtonpost.com" target="_blank" rel="noopener"><div class="headline">WashingtonPost</div><div class="blurb">종합</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.latimes.com" target="_blank" rel="noopener"><div class="headline">Los Angeles Times</div><div class="blurb">캘리포니아지역</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
       </div>
-    </div>
+    </section>
 
 
-    <!-- 종합경제지NorthAmerica -->
-    <div class="section">
+    <!-- 종합경제지America -->
+    <section class="section" aria-labelledby="sec-11">
       <div class="section-head">
-        <span class="num">10</span>
-        <h2>종합 경제지NorthAmerica</h2>
-        <span class="desc">GENERAL Economy NorthAmerica</span>
+        <h2 id="sec-11">종합 경제지 America</h2>
+        <span class="desc">GENERAL Economy America</span>
       </div>
       <div class="list">
-        <div class="entry"><a href="https://www.wsj.com" target="_blank" rel="noopener"><div class="headline">Wall Street Journal</div><div class="blurb">경제/구독</div></a></div>
-        <div class="entry"><a href="https://www.barrons.com" target="_blank" rel="noopener"><div class="headline">Barrons</div><div class="blurb">경제/금융</div></a></div>
-        <div class="entry"><a href="https://www.marketwatch.com" target="_blank" rel="noopener"><div class="headline">Market Watch</div><div class="blurb">경제/금융</div></a></div>
-        <div class="entry"><a href="https://www.bloomberg.com" target="_blank" rel="noopener"><div class="headline">Bloomberg</div><div class="blurb">경제/금융</div></a></div>
+        <div class="entry"><a href="https://www.wsj.com" target="_blank" rel="noopener"><div class="headline">Wall Street Journal</div><div class="blurb">경제</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.bloomberg.com" target="_blank" rel="noopener"><div class="headline">Bloomberg</div><div class="blurb">경제</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
       </div>
-    </div>
+    </section>
 
 
-    <!-- 종합 TV뉴스NorthAmerica -->
-    <div class="section">
+    <!-- 종합 TV뉴스America -->
+    <section class="section" aria-labelledby="sec-12">
       <div class="section-head">
-        <span class="num">11</span>
-        <h2>종합방송뉴스NorthAmerica</h2>
-        <span class="desc">GENERAL TV NEWS NorthAmerica</span>
+        <h2 id="sec-12">종합 TV뉴스 America</h2>
+        <span class="desc">GENERAL TV NEWS America</span>
       </div>
       <div class="list">
-        <div class="entry"><a href="https://abcnews.com" target="_blank" rel="noopener"><div class="headline">ABC News</div><div class="blurb">리버럴</div></a></div>
-        <div class="entry"><a href="https://www.cbsnews.com" target="_blank" rel="noopener"><div class="headline">CBS News</div><div class="blurb">리버럴</div></a></div>
-        <div class="entry"><a href="https://www.nbcnews.com" target="_blank" rel="noopener"><div class="headline">NBC News</div><div class="blurb">리버럴</div></a></div>
-        <div class="entry"><a href="https://www.cbc.ca" target="_blank" rel="noopener"><div class="headline">CBC</div><div class="blurb">리버럴/캐나다</div></a></div>
-        <div class="entry"><a href="https://www.pbs.org/newshour" target="_blank" rel="noopener"><div class="headline">PBS</div><div class="blurb">리버럴</div></a></div>
-        <div class="entry"><a href="https://www.foxnews.com" target="_blank" rel="noopener"><div class="headline">FOX News</div><div class="blurb">보수</div></a></div>
-        <div class="entry"><a href="https://www.newsmax.com" target="_blank" rel="noopener"><div class="headline">News Max</div><div class="blurb">보수</div></a></div>
-        <div class="entry"><a href="https://www.cnbc.com" target="_blank" rel="noopener"><div class="headline">CNBC</div><div class="blurb">경제/금융</div></a></div>
+        <div class="entry"><a href="https://www.cbc.ca" target="_blank" rel="noopener"><div class="headline">CBC</div><div class="blurb">캐나다</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://abcnews.com" target="_blank" rel="noopener"><div class="headline">ABC News</div><div class="blurb">미국</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.cbsnews.com" target="_blank" rel="noopener"><div class="headline">CBS News</div><div class="blurb">미국</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.nbcnews.com" target="_blank" rel="noopener"><div class="headline">NBC News</div><div class="blurb">미국</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.pbs.org/newshour" target="_blank" rel="noopener"><div class="headline">PBS</div><div class="blurb">미국</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.foxnews.com" target="_blank" rel="noopener"><div class="headline">FOX News</div><div class="blurb">미국</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.cnbc.com" target="_blank" rel="noopener"><div class="headline">CNBC</div><div class="blurb">미국/경제</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
       </div>
-    </div>
+    </section>
 
-    <!-- 산업분야 -->
-    <div class="section">
+    <!-- 제조업 전문지 -->
+    <section class="section" aria-labelledby="sec-13">
       <div class="section-head">
-        <span class="num">12</span>
-        <h2>산업분야</h2>
-        <span class="desc">INDUSTRY</span>
+        <h2 id="sec-13">제조업 전문지</h2>
+        <span class="desc">Manufacture</span>
       </div>
       <div class="list">
-        <div class="entry"><a href="https://www.etnews.com" target="_blank" rel="noopener"><div class="headline">전자신문</div><div class="blurb">전자/한국</div></a></div>
-        <div class="entry"><a href="https://www.thelec.kr" target="_blank" rel="noopener"><div class="headline">디일렉TheElec</div><div class="blurb">전자/한국</div></a></div>
-        <div class="entry"><a href="https://www.digitimes.com" target="_blank" rel="noopener"><div class="headline">DigiTimes</div><div class="blurb">전자/대만</div></a></div>
-        <div class="entry"><a href="https://www.nikkan.co.jp" target="_blank" rel="noopener"><div class="headline">日刊工業新聞</div><div class="blurb">공업/일본</div></a></div>
-        <div class="entry"><a href="https://dempa-digital.com" target="_blank" rel="noopener"><div class="headline">電波新聞</div><div class="blurb">전파/일본</div></a></div>
-        <div class="entry"><a href="https://news.shoninsha.co.jp" target="_blank" rel="noopener"><div class="headline">流通スーパーニュース</div><div class="blurb">유통슈퍼/일본</div></a></div>
+        <div class="entry"><a href="https://www.etnews.com" target="_blank" rel="noopener"><div class="headline">전자신문</div><div class="blurb">전자/한국</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.thelec.kr" target="_blank" rel="noopener"><div class="headline">디일렉TheElec</div><div class="blurb">전자/한국</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.digitimes.com" target="_blank" rel="noopener"><div class="headline">DigiTimes</div><div class="blurb">전자/대만</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.nikkan.co.jp" target="_blank" rel="noopener"><div class="headline">日刊工業新聞</div><div class="blurb">공업/일본</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://dempa-digital.com" target="_blank" rel="noopener"><div class="headline">電波新聞</div><div class="blurb">전파/일본</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://news.shoninsha.co.jp" target="_blank" rel="noopener"><div class="headline">流通スーパーニュース</div><div class="blurb">유통슈퍼/일본</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
       </div>
-    </div>
+    </section>
 
-    <!-- 전문서비스 -->
-    <div class="section">
+    <!-- 서비스업 전문지-->
+    <section class="section" aria-labelledby="sec-14">
       <div class="section-head">
-        <span class="num">13</span>
-        <h2>전문서비스</h2>
-        <span class="desc">PROFESSIONAL</span>
+        <h2 id="sec-14">서비스업 전문지</h2>
+        <span class="desc">Service</span>
       </div>
       <div class="list">
-        <div class="entry"><a href="https://lawtalknews.co.kr" target="_blank" rel="noopener"><div class="headline">로톡뉴스</div><div class="blurb">법률/한국</div></a></div>
+        <div class="entry"><a href="https://lawtalknews.co.kr" target="_blank" rel="noopener"><div class="headline">로톡뉴스</div><div class="blurb">법률/한국</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
       </div>
-    </div>
+    </section>
 
     <!-- 독립매체 -->
-    <div class="section">
+    <section class="section" aria-labelledby="sec-15">
       <div class="section-head">
-        <span class="num">14</span>
-        <h2>독립매체</h2>
+        <h2 id="sec-15">독립매체</h2>
         <span class="desc">Independent Journal</span>
       </div>
       <div class="list">
-        <div class="entry"><a href="https://krmnews.tv" target="_blank" rel="noopener"><div class="headline">KRM NEWS</div><div class="blurb">이스라엘/보수/한인매체</div></a></div>
-        <div class="entry"><a href="https://www.factfinder.tv" target="_blank" rel="noopener"><div class="headline">팩트파인더</div><div class="blurb">새미래민주당</div></a></div>
+        <div class="entry"><a href="https://krmnews.tv" target="_blank" rel="noopener"><div class="headline">KRM NEWS</div><div class="blurb">이스라엘/한인매체</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.factfinder.tv" target="_blank" rel="noopener"><div class="headline">팩트파인더</div><div class="blurb">새미래민주당</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
       </div>
-    </div>
+    </section>
 
     <!-- 날씨뉴스 -->
-    <div class="section">
+    <section class="section" aria-labelledby="sec-16">
       <div class="section-head">
-        <span class="num">97</span>
-        <h2>날씨뉴스</h2>
+        <h2 id="sec-16">날씨뉴스</h2>
         <span class="desc">Weather News</span>
       </div>
       <div class="list">
-<div class="entry"><a href="https://tenki.jp" target="_blank" rel="noopener"><div class="headline">Tenki</div><div class="blurb">일본</div></a></div>
-<div class="entry"><a href="https://weathernews.jp" target="_blank" rel="noopener"><div class="headline">WeatherNews</div><div class="blurb">일본</div></a></div>
-<div class="entry"><a href="https://www.jma.go.jp" target="_blank" rel="noopener"><div class="headline">기상청</div><div class="blurb">일본</div></a></div>
-<div class="entry"><a href="https://www.weather.go.kr" target="_blank" rel="noopener"><div class="headline">기상청</div><div class="blurb">한국</div></a></div>
+        <div class="entry"><a href="https://tenki.jp" target="_blank" rel="noopener"><div class="headline">Tenki</div><div class="blurb">일본</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://weathernews.jp" target="_blank" rel="noopener"><div class="headline">WeatherNews</div><div class="blurb">일본</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.jma.go.jp" target="_blank" rel="noopener"><div class="headline">気象庁</div><div class="blurb">일본</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.weather.go.kr" target="_blank" rel="noopener"><div class="headline">기상청</div><div class="blurb">한국</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
       </div>
-    </div>
+    </section>
 
     <!-- SocialMedia -->
-    <div class="section">
+    <section class="section" aria-labelledby="sec-17">
       <div class="section-head">
-        <span class="num">98</span>
-        <h2>SocialMedia</h2>
+        <h2 id="sec-17">SocialMedia</h2>
         <span class="desc">SocialMedia</span>
       </div>
       <div class="list">
-<div class="entry"><a href="https://x.com" target="_blank" rel="noopener"><div class="headline">X.com</div><div class="blurb">보수/미국</div></a></a></div>
-<div class="entry"><a href="https://bsky.app" target="_blank" rel="noopener"><div class="headline">BlueSky</div><div class="blurb">리버럴/미국</div></a></a></div>
-<div class="entry"><a href="https://www.reddit.com" target="_blank" rel="noopener"><div class="headline">Reddit</div><div class="blurb">종합/미국</div></a></a></div>
-<div class="entry"><a href="https://note.com/dhkabukishibe" target="_blank" rel="noopener"><div class="headline">Note</div><div class="blurb">블로그/일본</div></a></div>
-<div class="entry"><a href="https://hatena.blog" target="_blank" rel="noopener"><div class="headline">Hatena</div><div class="blurb">블로그/일본</div></a></div>
-<div class="entry"><a href="https://www.fmkorea.com/stock" target="_blank" rel="noopener"><div class="headline">FMkorea</div><div class="blurb">펨코/롱숏전망기록</div></a></div>
+        <div class="entry"><a href="https://x.com" target="_blank" rel="noopener"><div class="headline">X.com</div><div class="blurb">미국</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://bsky.app" target="_blank" rel="noopener"><div class="headline">BlueSky</div><div class="blurb">미국</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.reddit.com" target="_blank" rel="noopener"><div class="headline">Reddit</div><div class="blurb">미국</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://note.com/dhkabukishibe" target="_blank" rel="noopener"><div class="headline">Note</div><div class="blurb">일본</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://hatena.blog" target="_blank" rel="noopener"><div class="headline">Hatena</div><div class="blurb">일본</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.fmkorea.com/stock" target="_blank" rel="noopener"><div class="headline">FMkorea</div><div class="blurb">한국</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
       </div>
-    </div>
+    </section>
 
     <!-- Blog,Video -->
-    <div class="section">
+    <section class="section" aria-labelledby="sec-18">
       <div class="section-head">
-        <span class="num">99</span>
-        <h2>Blog,Video</h2>
+        <h2 id="sec-18">Blog,Video</h2>
         <span class="desc">Blog,Video</span>
       </div>
       <div class="list">
-<div class="entry"><a href="https://blog.naver.com/pillion21" target="_blank" rel="noopener"><div class="headline">알바트로스</div><div class="blurb">파생시장베테랑</div></a></a></div>
-<div class="entry"><a href="https://www.youtube.com/@MegynKelly" target="_blank" rel="noopener"><div class="headline">Megyn Kelly</div><div class="blurb">미국보수</div></a></div>
-<div class="entry"><a href="https://rumble.com/c/TuckerCarlson" target="_blank" rel="noopener"><div class="headline">Tucker Carlson</div><div class="blurb">미국보수</div></a></div>
-<div class="entry"><a href="https://rumble.com/c/LauraLoomer" target="_blank" rel="noopener"><div class="headline">Laura Loomer</div><div class="blurb">미국보수</div></a></div>
-<div class="entry"><a href="https://www.youtube.com/@rsangmoo" target="_blank" rel="noopener"><div class="headline">알상무</div><div class="blurb">시황전망</div></a></div>
+        <div class="entry"><a href="https://blog.naver.com/pillion21" target="_blank" rel="noopener"><div class="headline">알바트로스</div><div class="blurb">파생시장/베테랑</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.youtube.com/@MegynKelly" target="_blank" rel="noopener"><div class="headline">Megyn Kelly</div><div class="blurb">미국/보수</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://rumble.com/c/TuckerCarlson" target="_blank" rel="noopener"><div class="headline">Tucker Carlson</div><div class="blurb">미국/보수</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://rumble.com/c/LauraLoomer" target="_blank" rel="noopener"><div class="headline">Laura Loomer</div><div class="blurb">미국/보수</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.youtube.com/@rsangmoo" target="_blank" rel="noopener"><div class="headline">알상무</div><div class="blurb">시황전망</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
       </div>
-    </div>
+    </section>
 
     <!-- ETC -->
-    <div class="section">
+    <section class="section" aria-labelledby="sec-19">
       <div class="section-head">
-        <span class="num">100</span>
-        <h2>ETC</h2>
+        <h2 id="sec-19">ETC</h2>
         <span class="desc">ETC</span>
       </div>
       <div class="list">
-        <div class="entry"><a href="https://newspaper.kr" target="_blank" rel="noopener"><div class="headline">신문가게</div><div class="blurb">국내외신문모음</div></a></div>
-        <div class="entry"><a href="https://www.kinds.or.kr" target="_blank" rel="noopener"><div class="headline">빅카인즈</div><div class="blurb">한국언론진흥재단,뉴스검색</div></a></div>
-<div class="entry"><a href="https://radiko.jp" target="_blank" rel="noopener"><div class="headline">Radiko</div><div class="blurb">라디오/일본</div></a></div>
-<div class="entry"><a href="https://tunein.com" target="_blank" rel="noopener"><div class="headline">TuneIn</div><div class="blurb">라디오/세계</div></a></div>
+        <div class="entry"><a href="market.html" target="_blank" rel="noopener"><div class="headline">☆시장자료</div><div class="blurb">시장데이타</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.kinds.or.kr" target="_blank" rel="noopener"><div class="headline">빅카인즈</div><div class="blurb">한국언론진흥재단/뉴스검색</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://radiko.jp" target="_blank" rel="noopener"><div class="headline">Radiko</div><div class="blurb">라디오/일본</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://tunein.com" target="_blank" rel="noopener"><div class="headline">TuneIn</div><div class="blurb">라디오/세계</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
       </div>
-    </div>
+    </section>
 
   </div>
+  </main>
 
   <footer>
     신문가게 · 개인 링크 모음 페이지 · 각 콘텐츠의 저작권은 해당 언론사에 있습니다
@@ -682,7 +684,8 @@
     const cities = [
       { id: 'clock-kr', tz: 'Asia/Seoul' },
       { id: 'clock-uk', tz: 'Europe/London' },
-      { id: 'clock-us', tz: 'America/New_York' }
+      { id: 'clock-us', tz: 'America/New_York' },
+      { id: 'clock-hk', tz: 'Asia/Hong_Kong' }
     ];
     cities.forEach(({ id, tz }) => {
       const el = document.getElementById(id);
@@ -693,7 +696,11 @@
   }
 
   updateClocks();
-  setInterval(updateClocks, 60 * 1000);
+  function scheduleNextTick(){
+    const delay = 60000 - (Date.now() % 60000) + 50;
+    setTimeout(() => { updateClocks(); scheduleNextTick(); }, delay);
+  }
+  scheduleNextTick();
 </script>
 
 </body>
