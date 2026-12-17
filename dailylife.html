@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="국내외 신문·방송·경제지 링크를 한곳에 모은 개인용 뉴스 가판대">
+<meta name="theme-color" content="#14161a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E📰%3C/text%3E%3C/svg%3E">
+<title>신문가게 — 오늘의 신문 가판대</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700;900&family=Nanum+Gothic:wght@400;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme: dark;
+    --paper: #14161a;
+    --paper-2: #1d2026;
+    --ink: #ece6d8;
+    --ink-soft: #a9a496;
+    --masthead-red: #ef6a5e;
+    --stamp-blue: #7ea3c4;
+    --gold: #d4a64a;
+    --rule: #343840;
+  }
+
+  *{ box-sizing:border-box; }
+
+  html,body{
+    margin:0;
+    padding:0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family:'Nanum Gothic', sans-serif;
+  }
+
+  body{
+    background-image:
+      radial-gradient(circle at 20% 10%, rgba(255,255,255,0.025), transparent 40%),
+      radial-gradient(circle at 80% 80%, rgba(255,255,255,0.025), transparent 40%);
+  }
+
+  a{ color:inherit; text-decoration:none; }
+
+  .wrap{
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 28px 24px 80px;
+  }
+
+  /* ===== Masthead ===== */
+  .masthead-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.04em;
+    color: var(--ink-soft);
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 8px;
+  }
+
+  .world-clocks{
+    display:flex;
+    flex-wrap: wrap;
+    gap: 6px 22px;
+  }
+
+  .world-clocks .clock{
+    white-space: nowrap;
+  }
+
+  .world-clocks .clock .city{
+    color: var(--masthead-red);
+    font-weight: 500;
+    margin-right: 6px;
+  }
+
+  .edition-tag{
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .masthead{
+    text-align:center;
+    padding: 26px 0 18px;
+    border-bottom: 4px double var(--ink);
+  }
+
+  .masthead .kicker{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.35em;
+    color: var(--masthead-red);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .masthead h1{
+    font-family:'Noto Serif KR', serif;
+    font-weight: 900;
+    font-size: clamp(42px, 8vw, 84px);
+    margin: 0;
+    letter-spacing: 0.02em;
+    line-height: 1;
+  }
+
+  .masthead .sub{
+    margin-top: 12px;
+    font-family:'Noto Serif KR', serif;
+    font-size: 14px;
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+
+  .search-bar{
+    margin: 20px auto 0;
+    max-width: 420px;
+    display:flex;
+    align-items:center;
+    gap: 0;
+    border: 1.5px solid var(--ink);
+    background: var(--paper-2);
+  }
+
+  .search-bar input[type="text"]{
+    flex:1;
+    min-width: 0;
+    padding: 10px 14px;
+    border: none;
+    background: transparent;
+    font-family:'Nanum Gothic', sans-serif;
+    font-size: 13.5px;
+    color: var(--ink);
+  }
+  .search-bar input[type="text"]::placeholder{
+    color: var(--ink-soft);
+    opacity: 0.7;
+  }
+  .search-bar input[type="text"]:focus{
+    outline: none;
+  }
+
+  .search-bar button{
+    display:flex;
+    align-items:center;
+    gap: 6px;
+    padding: 10px 16px;
+    border: none;
+    border-left: 1.5px solid var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+  }
+  .search-bar button:hover{ background: var(--masthead-red); }
+  .search-bar button svg{ width:13px; height:13px; }
+
+  .masthead-bottom{
+    display:flex;
+    justify-content:space-between;
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    color: var(--ink-soft);
+    padding-top: 8px;
+    letter-spacing: 0.05em;
+  }
+
+  .masthead-bottom a{
+    color: var(--ink-soft);
+    border-bottom: 1px solid var(--rule);
+    transition: color .15s ease, border-color .15s ease;
+  }
+  .masthead-bottom a:hover{
+    color: var(--masthead-red);
+    border-color: var(--masthead-red);
+  }
+
+  /* ===== Notice box ===== */
+  .notice{
+    margin: 26px 0 10px;
+    border: 1px solid var(--ink);
+    padding: 16px 18px;
+    background: var(--paper-2);
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: var(--ink-soft);
+    position: relative;
+  }
+  .notice::before{
+    content: "편집자 주";
+    position:absolute;
+    top:-11px;
+    left: 16px;
+    background: var(--paper);
+    padding: 0 8px;
+    font-family:'Noto Serif KR', serif;
+    font-weight:700;
+    font-size: 12px;
+    color: var(--masthead-red);
+  }
+
+  /* ===== Sections row layout: 3 per row, then wraps below ===== */
+  .sections-grid{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 32px;
+    row-gap: 40px;
+    margin-top: 30px;
+  }
+
+  .section{
+    border-left: 1px solid var(--rule);
+    padding-left: 24px;
+  }
+  .sections-grid > .section:nth-child(3n+1){
+    border-left: none;
+    padding-left: 0;
+  }
+
+  .sr-only{
+    position:absolute;
+    width:1px;
+    height:1px;
+    padding:0;
+    margin:-1px;
+    overflow:hidden;
+    clip:rect(0,0,0,0);
+    white-space:nowrap;
+    border:0;
+  }
+
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-bottom: 3px solid var(--ink);
+    padding-bottom: 8px;
+    margin-bottom: 18px;
+  }
+
+  .section-head h2{
+    font-family:'Noto Serif KR', serif;
+    font-weight: 700;
+    font-size: 20px;
+    margin: 0;
+  }
+
+  .section-head .desc{
+    font-size: 10.5px;
+    color: var(--ink-soft);
+    margin-left: auto;
+    font-family:'IBM Plex Mono', monospace;
+  }
+
+  .list{
+    display:flex;
+    flex-direction: column;
+  }
+
+  .entry{
+    padding: 14px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .entry:last-child{ border-bottom:none; }
+
+  .entry a{
+    display:block;
+  }
+
+  .entry .headline{
+    font-family:'Noto Serif KR', serif;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 1.35;
+    transition: color .15s ease;
+  }
+  .entry a:hover .headline{ color: var(--masthead-red); }
+
+  .entry .meta{
+    margin-top: 5px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    color: var(--ink-soft);
+    letter-spacing: 0.03em;
+  }
+
+  .entry .blurb{
+    margin-top: 6px;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+
+  footer{
+    margin-top: 60px;
+    border-top: 4px double var(--ink);
+    padding-top: 16px;
+    text-align:center;
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    color: var(--ink-soft);
+    letter-spacing: 0.08em;
+  }
+
+  @media (max-width: 980px){
+    .sections-grid{ grid-template-columns: repeat(2, 1fr); }
+    .sections-grid > .section:nth-child(3n+1){ border-left: 1px solid var(--rule); padding-left: 24px; }
+    .sections-grid > .section:nth-child(2n+1){ border-left: none; padding-left: 0; }
+  }
+
+  @media (max-width: 640px){
+    .sections-grid{ grid-template-columns: 1fr; }
+    .sections-grid > .section{ border-left:none; padding-left:0; border-top:1px solid var(--rule); padding-top:20px; }
+    .sections-grid > .section:first-child{ border-top:none; padding-top:0; }
+    .masthead h1{ font-size: 46px; }
+  }
+
+  :focus-visible{
+    outline: 2px solid var(--masthead-red);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .entry .headline{ transition:none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+  <div class="masthead-top">
+    <div class="world-clocks">
+      <span class="clock" id="clock-uk"><span class="city">런던</span><span class="value">—</span></span>
+      <span class="clock" id="clock-us"><span class="city">워싱턴D.C.</span><span class="value">—</span></span>
+      <span class="clock" id="clock-hk"><span class="city">홍콩</span><span class="value">—</span></span>
+    </div>
+    <span class="edition-tag">가판대 정가 · 무료 열람</span>
+  </div>
+
+  <div class="masthead">
+    <div class="kicker">Curated Link Newsstand</div>
+    <h1>일상 생활 소식</h1>
+    <div class="sub">— 오늘도 좋은 소식만 골라 놓았습니다 —</div>
+    <form class="search-bar" action="https://www.google.com/search" method="GET" target="_blank">
+      <input type="text" name="q" aria-label="구글 검색어" placeholder="구글에서 검색어를 입력하세요" autocomplete="off">
+      <button type="submit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        검색
+      </button>
+    </form>
+  </div>
+
+  <div class="masthead-bottom">
+    <span>제 1 호 · 링크 모음판</span>
+    <span>NEWSSTAND EDITION</span>
+  </div>
+  </header>
+
+  <main>
+
+  <div class="notice">
+    이 페이지는 여러 언론사·매체의 링크를 한곳에 모아둔 개인용 뉴스 가판대입니다.
+    아래 진열대에서 원하는 신문을 골라 클릭하면 해당 사이트로 이동합니다.
+  </div>
+
+  <div class="sections-grid">
+
+    <!-- 날씨뉴스 -->
+    <section class="section" aria-labelledby="sec-16">
+      <div class="section-head">
+        <h2 id="sec-16">날씨뉴스</h2>
+        <span class="desc">Weather News</span>
+      </div>
+      <div class="list">
+        <div class="entry"><a href="https://tenki.jp" target="_blank" rel="noopener"><div class="headline">Tenki</div><div class="blurb">일본</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://weathernews.jp" target="_blank" rel="noopener"><div class="headline">WeatherNews</div><div class="blurb">일본</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.jma.go.jp" target="_blank" rel="noopener"><div class="headline">気象庁</div><div class="blurb">일본</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.weather.go.kr" target="_blank" rel="noopener"><div class="headline">기상청</div><div class="blurb">한국</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+      </div>
+    </section>
+
+    <!-- 스포츠 -->
+    <section class="section" aria-labelledby="sec-1">
+      <div class="section-head">
+        <h2 id="sec-1">스포츠</h2>
+        <span class="desc">SPORTS</span>
+      </div>
+      <div class="list">
+        <div class="entry"><a href="https://www.sofascore.com" target="_blank" rel="noopener"><div class="headline">Sofascore</div><div class="blurb">sports scores</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.jleague.jp" target="_blank" rel="noopener"><div class="headline">Ｊリーグ</div><div class="blurb">Football</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://npb.jp" target="_blank" rel="noopener"><div class="headline">日本野球</div><div class="blurb">Baseball</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://pacificleague.com" target="_blank" rel="noopener"><div class="headline">パ・リーグ TV</div><div class="blurb">Baseball</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.netkeiba.com" target="_blank" rel="noopener"><div class="headline">競馬,馬主</div><div class="blurb">Horse Racing</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.nfl.com" target="_blank" rel="noopener"><div class="headline">NFL</div><div class="blurb">US Football</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+      </div>
+    </section>
+
+    <!-- Music -->
+    <section class="section" aria-labelledby="sec-17">
+      <div class="section-head">
+        <h2 id="sec-17">음악</h2>
+        <span class="desc">MUSIC</span>
+      </div>
+      <div class="list">
+        <div class="entry"><a href="https://www.youtube.com/@HALIDONMUSIC" target="_blank" rel="noopener"><div class="headline">HALIDONMUSIC</div><div class="blurb">Italian record label</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.youtube.com/@ChillCityPop" target="_blank" rel="noopener"><div class="headline">Chill City pop(AI)</div><div class="blurb">Japan city pop</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+      </div>
+    </section>
+
+
+    <!-- Crime and Accidnets -->
+    <section class="section" aria-labelledby="sec-17">
+      <div class="section-head">
+        <h2 id="sec-17">사건사고</h2>
+        <span class="desc">Crime and Accidnets</span>
+      </div>
+      <div class="list">
+        <div class="entry"><a href="https://www.youtube.com/@kimwontvtv" target="_blank" rel="noopener"><div class="headline">김원TV</div><div class="blurb">Crime, Mystery</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.youtube.com/@%EA%B9%80%EB%B3%B5%EC%A4%80%EC%9D%98%EC%82%AC%EA%B1%B4%EC%86%8D%EC%9C%BC%EB%A1%9C" target="_blank" rel="noopener"><div class="headline">김복준-사건속으로</div><div class="blurb">Crime</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.youtube.com/@HANMOONCHULTV" target="_blank" rel="noopener"><div class="headline">한문철TV</div><div class="blurb">Car Accident</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+      </div>
+    </section>
+
+
+
+  </div>
+  </main>
+
+  <footer>
+    신문가게 · 개인 링크 모음 페이지 · 각 콘텐츠의 저작권은 해당 언론사에 있습니다
+  </footer>
+
+</div>
+
+<script>
+  function getPart(parts, type){
+    const p = parts.find(x => x.type === type);
+    return p ? p.value : '';
+  }
+
+  function formatCityDateTime(timeZone){
+    const now = new Date();
+    const fmt = new Intl.DateTimeFormat('ko-KR', {
+      timeZone,
+      year: 'numeric',
+      month: 'numeric',
+      day: 'numeric',
+      weekday: 'long',
+      hour: '2-digit',
+      minute: '2-digit',
+      hourCycle: 'h23'
+    });
+    const parts = fmt.formatToParts(now);
+    const year = getPart(parts, 'year');
+    const month = getPart(parts, 'month');
+    const day = getPart(parts, 'day');
+    const weekday = getPart(parts, 'weekday');
+    const hour = getPart(parts, 'hour');
+    const minute = getPart(parts, 'minute');
+    return `${year}년 ${month}월 ${day}일 ${weekday} ${hour}시 ${minute}분`;
+  }
+
+  function updateClocks(){
+    const cities = [
+      { id: 'clock-kr', tz: 'Asia/Seoul' },
+      { id: 'clock-uk', tz: 'Europe/London' },
+      { id: 'clock-us', tz: 'America/New_York' },
+      { id: 'clock-hk', tz: 'Asia/Hong_Kong' }
+    ];
+    cities.forEach(({ id, tz }) => {
+      const el = document.getElementById(id);
+      if(!el) return;
+      const valueEl = el.querySelector('.value');
+      valueEl.textContent = formatCityDateTime(tz);
+    });
+  }
+
+  updateClocks();
+  function scheduleNextTick(){
+    const delay = 60000 - (Date.now() % 60000) + 50;
+    setTimeout(() => { updateClocks(); scheduleNextTick(); }, delay);
+  }
+  scheduleNextTick();
+</script>
+
+</body>
+</html>
