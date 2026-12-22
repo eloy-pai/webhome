@@ -1,322 +1,637 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Favorites</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
-    <style>
-        body {
-            background: #0a0a0a;
-            font-family: 'Pretendard', system-ui, sans-serif;
-        }
-        
-        .card {
-            transition: all 0.3s ease;
-        }
-        
-        .card:hover {
-            transform: translateY(-8px) scale(1.03);
-            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.5);
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="중앙은행·거래소·공시·통계 등 시장자료 링크를 한곳에 모은 개인용 가판대">
+<meta name="theme-color" content="#14161a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E📈%3C/text%3E%3C/svg%3E">
+<title>시장자료 — The Market</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700;900&family=Nanum+Gothic:wght@400;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme: dark;
+    --paper: #14161a;
+    --paper-2: #1d2026;
+    --ink: #ece6d8;
+    --ink-soft: #a9a496;
+    --masthead-red: #ef6a5e;
+    --stamp-blue: #7ea3c4;
+    --gold: #d4a64a;
+    --rule: #343840;
+  }
 
-        .neon-text {
-            text-shadow: 0 0 10px #22d3ee;
-        }
-    </style>
+  *{ box-sizing:border-box; }
+
+  html,body{
+    margin:0;
+    padding:0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family:'Nanum Gothic', sans-serif;
+  }
+
+  body{
+    background-image:
+      radial-gradient(circle at 20% 10%, rgba(255,255,255,0.025), transparent 40%),
+      radial-gradient(circle at 80% 80%, rgba(255,255,255,0.025), transparent 40%);
+  }
+
+  a{ color:inherit; text-decoration:none; }
+
+  .wrap{
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 28px 24px 80px;
+  }
+
+  /* ===== Masthead ===== */
+  .masthead-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.04em;
+    color: var(--ink-soft);
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 8px;
+  }
+
+  .world-clocks{
+    display:flex;
+    flex-wrap: wrap;
+    gap: 6px 22px;
+  }
+
+  .world-clocks .clock{
+    white-space: nowrap;
+  }
+
+  .world-clocks .clock .city{
+    color: var(--masthead-red);
+    font-weight: 500;
+    margin-right: 6px;
+  }
+
+  .edition-tag{
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .masthead{
+    text-align:center;
+    padding: 26px 0 18px;
+    border-bottom: 4px double var(--ink);
+  }
+
+  .masthead .kicker{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.35em;
+    color: var(--masthead-red);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .masthead h1{
+    font-family:'Noto Serif KR', serif;
+    font-weight: 900;
+    font-size: clamp(42px, 8vw, 84px);
+    margin: 0;
+    letter-spacing: 0.02em;
+    line-height: 1;
+  }
+
+  .masthead .sub{
+    margin-top: 12px;
+    font-family:'Noto Serif KR', serif;
+    font-size: 14px;
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+
+  .search-bar{
+    margin: 20px auto 0;
+    max-width: 420px;
+    display:flex;
+    align-items:center;
+    gap: 0;
+    border: 1.5px solid var(--ink);
+    background: var(--paper-2);
+  }
+
+  .search-bar input[type="text"]{
+    flex:1;
+    min-width: 0;
+    padding: 10px 14px;
+    border: none;
+    background: transparent;
+    font-family:'Nanum Gothic', sans-serif;
+    font-size: 13.5px;
+    color: var(--ink);
+  }
+  .search-bar input[type="text"]::placeholder{
+    color: var(--ink-soft);
+    opacity: 0.7;
+  }
+  .search-bar input[type="text"]:focus{
+    outline: none;
+  }
+
+  .search-bar button{
+    display:flex;
+    align-items:center;
+    gap: 6px;
+    padding: 10px 16px;
+    border: none;
+    border-left: 1.5px solid var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+  }
+  .search-bar button:hover{ background: var(--masthead-red); }
+  .search-bar button svg{ width:13px; height:13px; }
+
+  .masthead-bottom{
+    display:flex;
+    justify-content:space-between;
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    color: var(--ink-soft);
+    padding-top: 8px;
+    letter-spacing: 0.05em;
+  }
+
+  .masthead-bottom a{
+    color: var(--ink-soft);
+    border-bottom: 1px solid var(--rule);
+    transition: color .15s ease, border-color .15s ease;
+  }
+  .masthead-bottom a:hover{
+    color: var(--masthead-red);
+    border-color: var(--masthead-red);
+  }
+
+  /* ===== Notice box ===== */
+  .notice{
+    margin: 26px 0 10px;
+    border: 1px solid var(--ink);
+    padding: 16px 18px;
+    background: var(--paper-2);
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: var(--ink-soft);
+    position: relative;
+  }
+  .notice::before{
+    content: "편집자 주";
+    position:absolute;
+    top:-11px;
+    left: 16px;
+    background: var(--paper);
+    padding: 0 8px;
+    font-family:'Noto Serif KR', serif;
+    font-weight:700;
+    font-size: 12px;
+    color: var(--masthead-red);
+  }
+
+  /* ===== Sections row layout: 3 per row, then wraps below ===== */
+  .sections-grid{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 32px;
+    row-gap: 40px;
+    margin-top: 30px;
+  }
+
+  .section{
+    border-left: 1px solid var(--rule);
+    padding-left: 24px;
+  }
+  .sections-grid > .section:nth-child(3n+1){
+    border-left: none;
+    padding-left: 0;
+  }
+
+  .sr-only{
+    position:absolute;
+    width:1px;
+    height:1px;
+    padding:0;
+    margin:-1px;
+    overflow:hidden;
+    clip:rect(0,0,0,0);
+    white-space:nowrap;
+    border:0;
+  }
+
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-bottom: 3px solid var(--ink);
+    padding-bottom: 8px;
+    margin-bottom: 18px;
+  }
+
+  .section-head h2{
+    font-family:'Noto Serif KR', serif;
+    font-weight: 700;
+    font-size: 20px;
+    margin: 0;
+  }
+
+  .section-head .desc{
+    font-size: 10.5px;
+    color: var(--ink-soft);
+    margin-left: auto;
+    font-family:'IBM Plex Mono', monospace;
+  }
+
+  .list{
+    display:flex;
+    flex-direction: column;
+  }
+
+  .entry{
+    padding: 14px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .entry:last-child{ border-bottom:none; }
+
+  .entry a{
+    display:block;
+  }
+
+  .entry .headline{
+    font-family:'Noto Serif KR', serif;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 1.35;
+    transition: color .15s ease;
+  }
+  .entry a:hover .headline{ color: var(--masthead-red); }
+
+  .entry .meta{
+    margin-top: 5px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    color: var(--ink-soft);
+    letter-spacing: 0.03em;
+  }
+
+  .entry .blurb{
+    margin-top: 6px;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+
+  footer{
+    margin-top: 60px;
+    border-top: 4px double var(--ink);
+    padding-top: 16px;
+    text-align:center;
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    color: var(--ink-soft);
+    letter-spacing: 0.08em;
+  }
+
+  @media (max-width: 980px){
+    .sections-grid{ grid-template-columns: repeat(2, 1fr); }
+    .sections-grid > .section:nth-child(3n+1){ border-left: 1px solid var(--rule); padding-left: 24px; }
+    .sections-grid > .section:nth-child(2n+1){ border-left: none; padding-left: 0; }
+  }
+
+  @media (max-width: 640px){
+    .sections-grid{ grid-template-columns: 1fr; }
+    .sections-grid > .section{ border-left:none; padding-left:0; border-top:1px solid var(--rule); padding-top:20px; }
+    .sections-grid > .section:first-child{ border-top:none; padding-top:0; }
+    .masthead h1{ font-size: 46px; }
+  }
+
+  :focus-visible{
+    outline: 2px solid var(--masthead-red);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .entry .headline{ transition:none; }
+  }
+</style>
 </head>
-<body class="min-h-screen text-gray-200">
-    <div class="max-w-6xl mx-auto p-8">
-        <!-- 헤더 -->
-        <header class="flex items-center justify-between mb-12">
-            <div class="flex items-center gap-4">
-                <i class="fa-solid fa-bookmark text-4xl text-cyan-400"></i>
-                <h1 class="text-4xl font-bold tracking-tight neon-text">The Market</h1>
-            </div>
-            
-            <!-- 세계 시간 -->
-            <div class="text-sm text-gray-400 flex items-center gap-6">
-                <div>
-                    <span class="text-rose-400">NewYork</span>: 
-                    <span id="ny-time" class="font-mono"></span>
-                </div>
-                <div>
-                    <span class="text-cyan-400">Tokyo</span>: 
-                    <span id="tokyo-time" class="font-mono"></span>
-                </div>
-                <div>
-                    <span class="text-emerald-400">London</span>: 
-                    <span id="london-time" class="font-mono"></span>
-                </div>
-            </div>
-        </header>
+<body>
+<div class="wrap">
 
-
-        <!-- 검색창 + 검색엔진 선택 -->
-        <div class="flex gap-3 mb-12">
-            <select id="searchEngine" 
-                    class="bg-zinc-900 border border-zinc-700 focus:border-cyan-400 rounded-2xl px-5 py-5 text-lg outline-none transition-colors w-52">
-                <option value="google">Google</option>
-            </select>
-
-            <div class="relative flex-1">
-                <input 
-                    type="text" 
-                    id="search"
-                    placeholder="검색어를 입력하세요..."
-                    class="w-full bg-zinc-900 border border-zinc-700 focus:border-cyan-400 rounded-2xl px-6 py-5 text-lg outline-none transition-colors">
-                <i class="fa-solid fa-magnifying-glass absolute right-6 top-1/2 -translate-y-1/2 text-gray-500"></i>
-            </div>
-        </div>
-
-
-        <!-- 즐겨찾기 그리드 -->
-
-        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
-            <!-- 기존 카드들 유지 (필요시 더 추가) -->
-
-            <div class="card bg-zinc-900 border border-zinc-800 rounded-3xl p-6 hover:border-cyan-500">
-                <div class="flex items-center gap-3 mb-4">
-                    <i class="Bank text-3xl text-red-500"></i>
-                    <h3 class="font-semibold text-xl">Bank</h3>
-                </div>
-<a href="https://www.ecb.europa.eu" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">유럽중앙은행</a>
-<a href="https://www.bankofengland.co.uk" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">영국중앙은행</a>
-<a href="https://www.bankofcanada.ca" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">캐나다중앙은행</a>
-<a href="https://www.federalreserve.gov" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">미국중앙은행</a>
-<a href="https://www.rba.gov.au" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">호주중앙은행</a>
-<a href="https://www.pbc.gov.cn" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">중국인민은행</a>
-<a href="https://www.boj.or.jp" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">일본중앙은행</a>
-<a href="https://www.bok.or.kr" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">한국중앙은행</a>
-<a href="https://www.bot.or.th" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">태국중앙은행</a>
-            </div>
-
-            <div class="card bg-zinc-900 border border-zinc-800 rounded-3xl p-6 hover:border-cyan-500">
-                <div class="flex items-center gap-3 mb-4">
-                    <i class="Bank text-3xl text-red-500"></i>
-                    <h3 class="font-semibold text-xl">GOV</h3>
-                </div>
-<a href="https://home.treasury.gov" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">U.S. Dept. Treasury</a>
-            </div>
-
-            <div class="card bg-zinc-900 border border-zinc-800 rounded-3xl p-6 hover:border-cyan-500">
-                <div class="flex items-center gap-3 mb-4">
-                    <i class="Bank text-3xl text-red-500"></i>
-                    <h3 class="font-semibold text-xl">Exchange</h3>
-                </div>
-<a href="https://www.nyse.com" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">NYSE</a>
-<a href="https://www.nasdaq.com" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">NASDAQ</a>
-<a href="https://www.londonstockexchange.com" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">London Stock Exch</a>
-<a href="https://www.jpx.co.jp" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">日本取引所</a>
-<a href="https://jpx-jquants.com" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">日本取引所Quant</a>
-<a href="https://www.hkex.com.hk" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">HKEX</a>
-<a href="https://www.sgx.com" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">SGX</a>
-<a href="https://www.krx.co.kr" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">한국거래소</a>
-<a href="https://index.krx.co.kr" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">한국거래소지수</a>
-<a href="https://data.krx.co.kr" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">한국거래소자료</a>
-<a href="https://nextrade.co.kr" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">넥스트레이드</a>
-            </div>
-
-            <div class="card bg-zinc-900 border border-zinc-800 rounded-3xl p-6 hover:border-cyan-500">
-                <div class="flex items-center gap-3 mb-4">
-                    <i class="Disclosure text-3xl text-red-500"></i>
-                    <h3 class="font-semibold text-xl">Disclosure</h3>
-                </div>
-<a href="https://www.sec.gov/edgar/search" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">EDGAR</a>
-<a href="https://www.release.tdnet.info" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">開示情報閲覧</a>
-<a href="https://disclosure2.edinet-fsa.go.jp" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">金融庁EDINET</a>
-<a href="https://dart.fss.or.kr" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">금감원공시</a>
-<a href="https://kind.krx.co.kr" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">KRX공시</a>
-            </div>
-
-            <div class="card bg-zinc-900 border border-zinc-800 rounded-3xl p-6 hover:border-cyan-500">
-                <div class="flex items-center gap-3 mb-4">
-                    <i class="IPO text-3xl text-red-500"></i>
-                    <h3 class="font-semibold text-xl">IPO</h3>
-                </div>
-<a href="https://www.38.co.kr" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">IPO38커뮤</a>
-<a href="https://www.ipokiso.com" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">やさしいIPO</a>
-<a href="https://ipokabu.net" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">庶民のIPO</a>
-<a href="https://stockanalysis.com" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">IPOStockAnalyst</a>
-<a href="https://www.iposcoop.com" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">IPOscoop</a>
-<a href="https://www.renaissancecapital.com/IPO-Center" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">IPORenCapital</a>
-            </div>
-
-            <div class="card bg-zinc-900 border border-zinc-800 rounded-3xl p-6 hover:border-cyan-500">
-                <div class="flex items-center gap-3 mb-4">
-                    <i class="Securities text-3xl text-red-500"></i>
-                    <h3 class="font-semibold text-xl">Securities</h3>
-                </div>
-<a href="https://www.sbisec.co.jp" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">SBI証券</a>
-<a href="https://www.rakuten-sec.co.jp" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">楽天証券</a>
-<a href="https://www.daiwa.jp" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">大和証券</a>
-<a href="https://www.kiwoom.com" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">키움증권</a>
-<a href="https://securities.miraeasset.com" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">미래증권</a>
-            </div>
-
-            <div class="card bg-zinc-900 border border-zinc-800 rounded-3xl p-6 hover:border-cyan-500">
-                <div class="flex items-center gap-3 mb-4">
-                    <i class="Organizaton text-3xl text-red-500"></i>
-                    <h3 class="font-semibold text-xl">Research</h3>
-                </div>
-<a href="https://www.jsri.or.jp" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">日本証券経済研究所</a>
-<a href="https://www.nli-research.co.jp" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">ニッセイ基礎研究所</a>
-<a href="https://www.dir.co.jp" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">大和総研</a>
-<a href="https://www.wisereport.co.kr" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">WiseReport</a>
-<a href="https://www.equity.co.kr" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">EquityReport</a>
-            </div>
-
-            <div class="card bg-zinc-900 border border-zinc-800 rounded-3xl p-6 hover:border-cyan-500">
-                <div class="flex items-center gap-3 mb-4">
-                    <i class="Market text-3xl text-red-500"></i>
-                    <h3 class="font-semibold text-xl">Market News</h3>
-                </div>
-<a href="https://mktnews.com" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">MKTnews</a>
-<a href="https://www.financialjuice.com" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">FinancialJuice</a>
-<a href="https://www.thefly.com" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">The Fly</a>
-<a href="https://kabutan.jp" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">かぶたん</a>
-<a href="https://minkabu.jp" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">みんかぶ</a>
-<a href="https://www.traders.co.jp" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">トレイダーズWEB</a>
-<a href="https://shikiho.toyokeizai.net" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">会社四季報</a>
-            </div>
-
-            <div class="card bg-zinc-900 border border-zinc-800 rounded-3xl p-6 hover:border-cyan-500">
-                <div class="flex items-center gap-3 mb-4">
-                    <i class="Market text-3xl text-red-500"></i>
-                    <h3 class="font-semibold text-xl">Market Data</h3>
-                </div>
-<a href="https://finviz.com" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">Finviz</a>
-<a href="https://tradingeconomics.com" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">TradingEconomy</a>
-<a href="https://13f.info" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">Search13F</a>
-<a href="https://hedgefollow.com" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">HedgeFollow</a>
-<a href="https://www.binance.com/en/futures/EWYUSDT" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">EWYUSDT</a>
-<a href="https://nikkei225jp.com" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">世界株価1</a>
-<a href="https://sekai-kabuka.com" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">世界株価2</a>
-<a href="https://www.hsi.com.hk" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">HangSeng</a>
-<a href="https://indexes.nikkei.co.jp" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">日経指数</a>
-<a href="https://stock.naver.com" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">NaverStock</a>
-            </div>
-
-            <div class="card bg-zinc-900 border border-zinc-800 rounded-3xl p-6 hover:border-cyan-500">
-                <div class="flex items-center gap-3 mb-4">
-                    <i class="Statistics text-3xl text-red-500"></i>
-                    <h3 class="font-semibold text-xl">Statistics</h3>
-                </div>
-<a href="https://fred.stlouisfed.org" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">美FRED_STL</a>
-<a href="https://www.e-stat.go.jp" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">日e-STAT통계</a>
-<a href="https://www.stat.go.jp" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">日총무성통계</a>
-<a href="https://www.singstat.gov.sg" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">SG통계청</a>
-            </div>
-
-            <div class="card bg-zinc-900 border border-zinc-800 rounded-3xl p-6 hover:border-cyan-500">
-                <div class="flex items-center gap-3 mb-4">
-                    <i class="Statistics text-3xl text-red-500"></i>
-                    <h3 class="font-semibold text-xl">Statistics KR</h3>
-                </div>
-<a href="https://www.kofiabond.or.kr" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">금투협채권</a>
-<a href="https://freesis.kofia.or.kr" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">금투협통계</a>
-<a href="https://tradedata.go.kr" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">관세청통계</a>
-<a href="https://www.bandtrass.or.kr" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">무역통계원</a>
-<a href="https://ecos.bok.or.kr" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">한국은행통계</a>
-<a href="https://fisis.fss.or.kr" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">금감원통계</a>
-<a href="https://kosis.kr" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">통계청자료</a>
-<a href="https://tasis.nts.go.kr" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">국세청통계</a>
-<a href="https://www.itstat.go.kr" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">과기부통계</a>
-            </div>
-
-            <div class="card bg-zinc-900 border border-zinc-800 rounded-3xl p-6 hover:border-cyan-500">
-                <div class="flex items-center gap-3 mb-4">
-                    <i class="Organizaton text-3xl text-red-500"></i>
-                    <h3 class="font-semibold text-xl">Association</h3>
-                </div>
-<a href="https://www.jfa-fc.or.jp" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">日本フランチャイズチェーン協会</a>
-<a href="https://www.super.or.jp" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">日本全国スーパーマーケット協会</a>
-<a href="https://www.jada.or.jp" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">日本自動車販売協会</a>
-<a href="https://www.jaia-jp.org" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">日本自動車輸入組合</a>
-<a href="https://www.jetro.go.jp" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">日本貿易振興機構</a>
-<a href="https://www.jsda.or.jp" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">日本証券業協会</a>
-<a href="http://www.citygas.or.kr" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">한국도시가스협회</a>
-            </div>
-
-            <div class="card bg-zinc-900 border border-zinc-800 rounded-3xl p-6 hover:border-cyan-500">
-                <div class="flex items-center gap-3 mb-4">
-                    <i class="NewsWorld text-3xl text-red-500"></i>
-                    <h3 class="font-semibold text-xl">Property</h3>
-                </div>
-<a href="https://www.homes.co.jp" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">Home's_LIFULL</a>
-<a href="https://www.kenbiya.com" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">健美家_LIFULL</a>
-<a href="https://nfm.nikkeibp.co.jp" target="_blank" class="block text-gray-400 hover:text-white transition-colors py-1">日経不動産</a>
-            </div>
-
-
-            <!-- 다른 카드들도 그대로 유지 -->
-        </div>
-
-        <footer class="text-center mt-16 text-xs text-gray-600">
-            <a href="index.html">신문가게로 이동</a>
-            <p>The Market</p>
-        </footer>
+  <header>
+  <div class="masthead-top">
+    <div class="world-clocks">
+      <span class="clock" id="clock-us"><span class="city">뉴욕</span><span class="value">—</span></span>
+      <span class="clock" id="clock-jp"><span class="city">도쿄</span><span class="value">—</span></span>
+      <span class="clock" id="clock-uk"><span class="city">런던</span><span class="value">—</span></span>
     </div>
+    <span class="edition-tag">가판대 정가 · 무료 열람</span>
+  </div>
 
-    <script>
-        // 세계 시간 업데이트 함수
-        function updateWorldTimes() {
-            const options = { 
-                year: 'numeric', 
-                month: '2-digit', 
-                day: '2-digit', 
-                hour: '2-digit', 
-                minute: '2-digit',
-                hour12: false 
-            };
+  <div class="masthead">
+    <div class="kicker">Curated Market Links</div>
+    <h1>시 장 자 료</h1>
+    <div class="sub">— 시장을 읽는 자료를 골라 놓았습니다 —</div>
+    <form class="search-bar" action="https://www.google.com/search" method="GET" target="_blank">
+      <input type="text" name="q" aria-label="구글 검색어" placeholder="구글에서 검색어를 입력하세요" autocomplete="off">
+      <button type="submit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        검색
+      </button>
+    </form>
+  </div>
 
-            // 뉴욕 (America/New_York)
-            const nyTime = new Intl.DateTimeFormat('ko-KR', { 
-                ...options, timeZone: 'America/New_York' 
-            }).format(new Date());
-            document.getElementById('ny-time').textContent = nyTime;
+  <div class="masthead-bottom">
+    <a href="index.html">← 신문가게로 이동</a>
+    <span>THE MARKET</span>
+  </div>
+  </header>
 
-            // 도쿄 (Asia/Tokyo)
-            const tokyoTime = new Intl.DateTimeFormat('ko-KR', { 
-                ...options, timeZone: 'Asia/Tokyo' 
-            }).format(new Date());
-            document.getElementById('tokyo-time').textContent = tokyoTime;
+  <main>
 
-            // 런던 (Europe/London)
-            const londonTime = new Intl.DateTimeFormat('ko-KR', { 
-                ...options, timeZone: 'Europe/London' 
-            }).format(new Date());
-            document.getElementById('london-time').textContent = londonTime;
-        }
+  <div class="notice">
+    시장자료 링크를 한곳에 모아둔 개인용 가판대입니다.
+    아래 진열대에서 원하는 자료를 골라 클릭하면 해당 사이트로 이동합니다.
+  </div>
 
-        // 검색 기능 (이전과 동일)
-        const searchInput = document.getElementById('search');
-        const engineSelect = document.getElementById('searchEngine');
+  <div class="sections-grid">
 
-        function performSearch() {
-            const query = searchInput.value.trim();
-            if (!query) return;
+    <section class="section" aria-labelledby="sec-1">
+      <div class="section-head">
+        <h2 id="sec-1">중앙은행</h2>
+        <span class="desc">CENTRAL BANKS</span>
+      </div>
+      <div class="list">
+        <div class="entry"><a href="https://www.ecb.europa.eu" target="_blank" rel="noopener"><div class="headline">유럽중앙은행</div><div class="blurb">유럽</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.bankofengland.co.uk" target="_blank" rel="noopener"><div class="headline">영국중앙은행</div><div class="blurb">영국</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.bankofcanada.ca" target="_blank" rel="noopener"><div class="headline">캐나다중앙은행</div><div class="blurb">캐나다</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.federalreserve.gov" target="_blank" rel="noopener"><div class="headline">미국중앙은행</div><div class="blurb">미국</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.rba.gov.au" target="_blank" rel="noopener"><div class="headline">호주중앙은행</div><div class="blurb">호주</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.pbc.gov.cn" target="_blank" rel="noopener"><div class="headline">중국인민은행</div><div class="blurb">중국</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.boj.or.jp" target="_blank" rel="noopener"><div class="headline">일본중앙은행</div><div class="blurb">일본</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.bok.or.kr" target="_blank" rel="noopener"><div class="headline">한국중앙은행</div><div class="blurb">한국</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.bot.or.th" target="_blank" rel="noopener"><div class="headline">태국중앙은행</div><div class="blurb">태국</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+      </div>
+    </section>
 
-            let url = '';
-            switch(engineSelect.value) {
-                case 'google': url = `https://www.google.com/search?q=${encodeURIComponent(query)}`; break;
-                case 'YahooJP': url = `https://search.yahoo.co.jp/search?p=${encodeURIComponent(query)}`; break;
-                case 'duckduckgo': url = `https://duckduckgo.com/?q=${encodeURIComponent(query)}`; break;
-                case 'Yandex': url = `https://yandex.com/search/?text=${encodeURIComponent(query)}`; break;
-                default: url = `https://www.google.com/search?q=${encodeURIComponent(query)}`;
-            }
-            window.open(url, '_blank');
-            searchInput.value = '';
-        }
+    <section class="section" aria-labelledby="sec-2">
+      <div class="section-head">
+        <h2 id="sec-2">정부기관</h2>
+        <span class="desc">GOVERNMENT</span>
+      </div>
+      <div class="list">
+        <div class="entry"><a href="https://home.treasury.gov" target="_blank" rel="noopener"><div class="headline">U.S. Dept. Treasury</div><div class="blurb">미국/재무부</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+      </div>
+    </section>
 
-        searchInput.addEventListener('keypress', (e) => {
-            if (e.key === 'Enter') performSearch();
-        });
+    <section class="section" aria-labelledby="sec-3">
+      <div class="section-head">
+        <h2 id="sec-3">거래소</h2>
+        <span class="desc">EXCHANGES</span>
+      </div>
+      <div class="list">
+        <div class="entry"><a href="https://www.nyse.com" target="_blank" rel="noopener"><div class="headline">NYSE</div><div class="blurb">미국</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.nasdaq.com" target="_blank" rel="noopener"><div class="headline">NASDAQ</div><div class="blurb">미국</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.londonstockexchange.com" target="_blank" rel="noopener"><div class="headline">London Stock Exch</div><div class="blurb">영국</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.jpx.co.jp" target="_blank" rel="noopener"><div class="headline">日本取引所</div><div class="blurb">일본</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://jpx-jquants.com" target="_blank" rel="noopener"><div class="headline">日本取引所Quant</div><div class="blurb">일본/데이터</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.hkex.com.hk" target="_blank" rel="noopener"><div class="headline">HKEX</div><div class="blurb">홍콩</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.sgx.com" target="_blank" rel="noopener"><div class="headline">SGX</div><div class="blurb">싱가포르</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.krx.co.kr" target="_blank" rel="noopener"><div class="headline">한국거래소</div><div class="blurb">한국</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://index.krx.co.kr" target="_blank" rel="noopener"><div class="headline">한국거래소지수</div><div class="blurb">한국/지수</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://data.krx.co.kr" target="_blank" rel="noopener"><div class="headline">한국거래소자료</div><div class="blurb">한국/자료</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://nextrade.co.kr" target="_blank" rel="noopener"><div class="headline">넥스트레이드</div><div class="blurb">한국/대체거래소</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+      </div>
+    </section>
 
-        // 1분마다 시간 업데이트
-        setInterval(updateWorldTimes, 60000);
-        updateWorldTimes(); // 최초 실행
-    </script>
+    <section class="section" aria-labelledby="sec-4">
+      <div class="section-head">
+        <h2 id="sec-4">공시</h2>
+        <span class="desc">DISCLOSURE</span>
+      </div>
+      <div class="list">
+        <div class="entry"><a href="https://www.sec.gov/edgar/search" target="_blank" rel="noopener"><div class="headline">EDGAR</div><div class="blurb">미국</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.release.tdnet.info" target="_blank" rel="noopener"><div class="headline">開示情報閲覧</div><div class="blurb">일본</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://disclosure2.edinet-fsa.go.jp" target="_blank" rel="noopener"><div class="headline">金融庁EDINET</div><div class="blurb">일본</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://dart.fss.or.kr" target="_blank" rel="noopener"><div class="headline">금감원공시</div><div class="blurb">한국</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://kind.krx.co.kr" target="_blank" rel="noopener"><div class="headline">KRX공시</div><div class="blurb">한국</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="sec-5">
+      <div class="section-head">
+        <h2 id="sec-5">IPO</h2>
+        <span class="desc">IPO</span>
+      </div>
+      <div class="list">
+        <div class="entry"><a href="https://www.38.co.kr" target="_blank" rel="noopener"><div class="headline">IPO38커뮤</div><div class="blurb">한국</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.ipokiso.com" target="_blank" rel="noopener"><div class="headline">やさしいIPO</div><div class="blurb">일본</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://ipokabu.net" target="_blank" rel="noopener"><div class="headline">庶民のIPO</div><div class="blurb">일본</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://stockanalysis.com" target="_blank" rel="noopener"><div class="headline">IPOStockAnalyst</div><div class="blurb">미국</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.iposcoop.com" target="_blank" rel="noopener"><div class="headline">IPOscoop</div><div class="blurb">미국</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.renaissancecapital.com/IPO-Center" target="_blank" rel="noopener"><div class="headline">IPORenCapital</div><div class="blurb">미국</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="sec-6">
+      <div class="section-head">
+        <h2 id="sec-6">증권사</h2>
+        <span class="desc">SECURITIES</span>
+      </div>
+      <div class="list">
+        <div class="entry"><a href="https://www.sbisec.co.jp" target="_blank" rel="noopener"><div class="headline">SBI証券</div><div class="blurb">일본</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.rakuten-sec.co.jp" target="_blank" rel="noopener"><div class="headline">楽天証券</div><div class="blurb">일본</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.daiwa.jp" target="_blank" rel="noopener"><div class="headline">大和証券</div><div class="blurb">일본</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.kiwoom.com" target="_blank" rel="noopener"><div class="headline">키움증권</div><div class="blurb">한국</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://securities.miraeasset.com" target="_blank" rel="noopener"><div class="headline">미래증권</div><div class="blurb">한국</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://securities.koreainvestment.com" target="_blank" rel="noopener"><div class="headline">한국증권</div><div class="blurb">한국</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="sec-7">
+      <div class="section-head">
+        <h2 id="sec-7">리서치</h2>
+        <span class="desc">RESEARCH</span>
+      </div>
+      <div class="list">
+        <div class="entry"><a href="https://www.jsri.or.jp" target="_blank" rel="noopener"><div class="headline">日本証券経済研究所</div><div class="blurb">일본</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.nli-research.co.jp" target="_blank" rel="noopener"><div class="headline">ニッセイ基礎研究所</div><div class="blurb">일본</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.dir.co.jp" target="_blank" rel="noopener"><div class="headline">大和総研</div><div class="blurb">일본</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.wisereport.co.kr" target="_blank" rel="noopener"><div class="headline">WiseReport</div><div class="blurb">한국</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="sec-8">
+      <div class="section-head">
+        <h2 id="sec-8">시장 뉴스</h2>
+        <span class="desc">MARKET NEWS</span>
+      </div>
+      <div class="list">
+        <div class="entry"><a href="https://mktnews.com" target="_blank" rel="noopener"><div class="headline">MKTnews</div><div class="blurb">속보</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.financialjuice.com" target="_blank" rel="noopener"><div class="headline">FinancialJuice</div><div class="blurb">속보</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.thefly.com" target="_blank" rel="noopener"><div class="headline">The Fly</div><div class="blurb">미국</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://kabutan.jp" target="_blank" rel="noopener"><div class="headline">かぶたん</div><div class="blurb">일본</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://minkabu.jp" target="_blank" rel="noopener"><div class="headline">みんかぶ</div><div class="blurb">일본</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.traders.co.jp" target="_blank" rel="noopener"><div class="headline">トレイダーズWEB</div><div class="blurb">일본</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://shikiho.toyokeizai.net" target="_blank" rel="noopener"><div class="headline">会社四季報</div><div class="blurb">일본</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="sec-9">
+      <div class="section-head">
+        <h2 id="sec-9">시장 데이터</h2>
+        <span class="desc">MARKET DATA</span>
+      </div>
+      <div class="list">
+        <div class="entry"><a href="https://finviz.com" target="_blank" rel="noopener"><div class="headline">Finviz</div><div class="blurb">미국/스크리너</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://tradingeconomics.com" target="_blank" rel="noopener"><div class="headline">TradingEconomy</div><div class="blurb">세계/경제지표</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://13f.info" target="_blank" rel="noopener"><div class="headline">Search13F</div><div class="blurb">미국/13F</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://hedgefollow.com" target="_blank" rel="noopener"><div class="headline">HedgeFollow</div><div class="blurb">미국/헤지펀드</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.binance.com/en/futures/EWYUSDT" target="_blank" rel="noopener"><div class="headline">EWYUSDT</div><div class="blurb">가상자산/선물</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://nikkei225jp.com" target="_blank" rel="noopener"><div class="headline">世界株価1</div><div class="blurb">세계지수</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://sekai-kabuka.com" target="_blank" rel="noopener"><div class="headline">世界株価2</div><div class="blurb">세계지수</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.hsi.com.hk" target="_blank" rel="noopener"><div class="headline">HangSeng</div><div class="blurb">홍콩/지수</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://indexes.nikkei.co.jp" target="_blank" rel="noopener"><div class="headline">日経指数</div><div class="blurb">일본/지수</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://stock.naver.com" target="_blank" rel="noopener"><div class="headline">NaverStock</div><div class="blurb">한국/증권</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="sec-10">
+      <div class="section-head">
+        <h2 id="sec-10">통계 국제</h2>
+        <span class="desc">STATISTICS</span>
+      </div>
+      <div class="list">
+        <div class="entry"><a href="https://fred.stlouisfed.org" target="_blank" rel="noopener"><div class="headline">美FRED_STL</div><div class="blurb">미국</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.e-stat.go.jp" target="_blank" rel="noopener"><div class="headline">日e-STAT통계</div><div class="blurb">일본</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.stat.go.jp" target="_blank" rel="noopener"><div class="headline">日총무성통계</div><div class="blurb">일본</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.singstat.gov.sg" target="_blank" rel="noopener"><div class="headline">SG통계청</div><div class="blurb">싱가포르</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="sec-11">
+      <div class="section-head">
+        <h2 id="sec-11">통계 한국</h2>
+        <span class="desc">STATISTICS KR</span>
+      </div>
+      <div class="list">
+        <div class="entry"><a href="https://www.kofiabond.or.kr" target="_blank" rel="noopener"><div class="headline">금투협채권</div><div class="blurb">채권</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://freesis.kofia.or.kr" target="_blank" rel="noopener"><div class="headline">금투협통계</div><div class="blurb">금융투자</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://tradedata.go.kr" target="_blank" rel="noopener"><div class="headline">관세청통계</div><div class="blurb">무역</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.bandtrass.or.kr" target="_blank" rel="noopener"><div class="headline">무역통계원</div><div class="blurb">무역</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://ecos.bok.or.kr" target="_blank" rel="noopener"><div class="headline">한국은행통계</div><div class="blurb">경제</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://fisis.fss.or.kr" target="_blank" rel="noopener"><div class="headline">금감원통계</div><div class="blurb">금융</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://kosis.kr" target="_blank" rel="noopener"><div class="headline">통계청자료</div><div class="blurb">종합</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://tasis.nts.go.kr" target="_blank" rel="noopener"><div class="headline">국세청통계</div><div class="blurb">국세</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.itstat.go.kr" target="_blank" rel="noopener"><div class="headline">과기부통계</div><div class="blurb">과학기술·ICT</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="sec-12">
+      <div class="section-head">
+        <h2 id="sec-12">협회·단체</h2>
+        <span class="desc">ASSOCIATIONS</span>
+      </div>
+      <div class="list">
+        <div class="entry"><a href="https://www.jfa-fc.or.jp" target="_blank" rel="noopener"><div class="headline">日本フランチャイズチェーン協会</div><div class="blurb">일본/프랜차이즈</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.super.or.jp" target="_blank" rel="noopener"><div class="headline">日本全国スーパーマーケット協会</div><div class="blurb">일본/유통</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.jada.or.jp" target="_blank" rel="noopener"><div class="headline">日本自動車販売協会</div><div class="blurb">일본/자동차</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.jaia-jp.org" target="_blank" rel="noopener"><div class="headline">日本自動車輸入組合</div><div class="blurb">일본/자동차수입</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.jetro.go.jp" target="_blank" rel="noopener"><div class="headline">日本貿易振興機構</div><div class="blurb">일본/무역</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.jsda.or.jp" target="_blank" rel="noopener"><div class="headline">日本証券業協会</div><div class="blurb">일본/증권</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.ares.or.jp" target="_blank" rel="noopener"><div class="headline">不動産証券化協会</div><div class="blurb">일본/부동산증권화</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="http://www.citygas.or.kr" target="_blank" rel="noopener"><div class="headline">한국도시가스협회</div><div class="blurb">한국/도시가스</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="sec-13">
+      <div class="section-head">
+        <h2 id="sec-13">부동산</h2>
+        <span class="desc">PROPERTY</span>
+      </div>
+      <div class="list">
+        <div class="entry"><a href="https://www.homes.co.jp" target="_blank" rel="noopener"><div class="headline">Home's_LIFULL</div><div class="blurb">일본</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.kenbiya.com" target="_blank" rel="noopener"><div class="headline">健美家_LIFULL</div><div class="blurb">일본/수익형</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://nfm.nikkeibp.co.jp" target="_blank" rel="noopener"><div class="headline">日経不動産</div><div class="blurb">일본</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+        <div class="entry"><a href="https://www.japan-reit.com" target="_blank" rel="noopener"><div class="headline">不動産投資信託情報</div><div class="blurb">일본/리츠</div><span class="sr-only">(새 탭에서 열림)</span></a></div>
+      </div>
+    </section>
+
+  </div>
+  </main>
+
+  <footer>
+    <a href="index.html">신문가게로 이동</a> · The Market · 각 콘텐츠의 저작권은 해당 기관에 있습니다
+  </footer>
+
+</div>
+
+<script>
+  function getPart(parts, type){
+    const p = parts.find(x => x.type === type);
+    return p ? p.value : '';
+  }
+
+  function formatCityDateTime(timeZone){
+    const now = new Date();
+    const fmt = new Intl.DateTimeFormat('ko-KR', {
+      timeZone,
+      year: 'numeric',
+      month: 'numeric',
+      day: 'numeric',
+      weekday: 'long',
+      hour: '2-digit',
+      minute: '2-digit',
+      hourCycle: 'h23'
+    });
+    const parts = fmt.formatToParts(now);
+    const year = getPart(parts, 'year');
+    const month = getPart(parts, 'month');
+    const day = getPart(parts, 'day');
+    const weekday = getPart(parts, 'weekday');
+    const hour = getPart(parts, 'hour');
+    const minute = getPart(parts, 'minute');
+    return `${year}년 ${month}월 ${day}일 ${weekday} ${hour}시 ${minute}분`;
+  }
+
+  function updateClocks(){
+    const cities = [
+      { id: 'clock-kr', tz: 'Asia/Seoul' },
+      { id: 'clock-uk', tz: 'Europe/London' },
+      { id: 'clock-us', tz: 'America/New_York' },
+      { id: 'clock-jp', tz: 'Asia/Tokyo' }
+    ];
+    cities.forEach(({ id, tz }) => {
+      const el = document.getElementById(id);
+      if(!el) return;
+      const valueEl = el.querySelector('.value');
+      valueEl.textContent = formatCityDateTime(tz);
+    });
+  }
+
+  updateClocks();
+  function scheduleNextTick(){
+    const delay = 60000 - (Date.now() % 60000) + 50;
+    setTimeout(() => { updateClocks(); scheduleNextTick(); }, delay);
+  }
+  scheduleNextTick();
+</script>
+
 </body>
 </html>
